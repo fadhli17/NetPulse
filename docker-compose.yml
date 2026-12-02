@@ -1,0 +1,18 @@
+services:
+  network-monitor:
+    build: .
+    container_name: network-monitor
+    restart: unless-stopped
+    # Use host networking or ensure the container has routing access to your management VLAN
+    ports:
+      - "127.0.0.1:3000:3000"
+    env_file:
+      - .env
+    environment:
+      - HOST=0.0.0.0
+      - PORT=3000
+      - DATABASE_PATH=/app/data/monitor.db
+    volumes:
+      - ./data:/app/data
+    cap_add:
+      - NET_RAW

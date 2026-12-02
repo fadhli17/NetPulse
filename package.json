@@ -1,0 +1,23 @@
+{
+  "name": "network-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"bun --watch apps/api/src/server.ts\" \"bun run --cwd apps/web dev\"",
+    "dev:api": "bun --watch apps/api/src/server.ts",
+    "dev:web": "bun run --cwd apps/web dev",
+    "build": "bun run --cwd apps/web build && bun build apps/api/src/server.ts --outdir dist/api --target bun",
+    "start": "bun dist/api/server.js",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "seed": "bun apps/api/src/seed.ts"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.2"
+  }
+}
